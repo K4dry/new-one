@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --k-black:    #0b0b0a;
+  --k-black2:   #111110;
+  --k-white:    #f4f2ee;
+  --k-warm:     #ede9e1;
+  --k-concrete: #7a7874;
+  --k-sand:     #c2b79a;
+  --k-bronze:   #9a7b52;
+  --k-rule:     rgba(122,120,116,0.18);
+  --k-rule-s:   rgba(122,120,116,0.32);
+  --ease-enter: cubic-bezier(0.22,1,0.36,1);
+  --ease-exit:  cubic-bezier(0.55,0,1,0.45);
+  --ease-hover: cubic-bezier(0.4,0,0.2,1);
+  --ease-cin:   cubic-bezier(0.76,0,0.24,1);
+  --page-pad:   56px;
+}
+@media (max-width:900px) { :root { --page-pad:36px; } }
+@media (max-width:600px) { :root { --page-pad:24px; } }
+
+@layer base {
+  *,*::before,*::after { box-sizing:border-box; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body {
+    background-color:var(--k-black);
+    color:var(--k-white);
+    font-family:'Inter',system-ui,sans-serif;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+    cursor:none;
+  }
+  @media (hover:none) { body { cursor:auto; } }
+  :focus-visible { outline:0.5px solid var(--k-bronze); outline-offset:4px; }
+  ::selection { background:rgba(154,123,82,0.25); color:var(--k-white); }
+}
+
+@layer components {
+  .page-pad { padding-left:var(--page-pad); padding-right:var(--page-pad); }
+  .k-rule-h { border-top:0.5px solid var(--k-rule); }
+  .k-rule-s { border-top:0.5px solid var(--k-rule-s); }
+  .name-clip { overflow:hidden; display:block; }
+  .name-word { display:block; transform:translateY(110%); will-change:transform; }
+  .name-word.revealed {
+    transform:translateY(0);
+    transition:transform 900ms var(--ease-enter);
+  }
+  .grain-overlay {
+    position:absolute;inset:0;opacity:0.025;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:180px 180px;
+  }
+  .vignette {
+    position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 40%,rgba(6,6,5,0.7) 100%);
+  }
+  .scroll-line { position:relative;width:0.5px;height:40px;background:var(--k-rule-s);overflow:hidden; }
+  .scroll-line::after {
+    content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;
+    background:var(--k-bronze);
+    animation:scroll-pulse 2.2s ease-in-out infinite;
+    animation-delay:2.2s;
+  }
+  .nav-link {
+    position:relative;font-family:'Inter',system-ui,sans-serif;font-weight:300;
+    font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--k-concrete);text-decoration:none;
+    transition:color 350ms var(--ease-hover),letter-spacing 350ms var(--ease-hover);
+  }
+  .nav-link::after {
+    content:'';position:absolute;bottom:-2px;left:0;width:0;height:0.5px;
+    background:var(--k-bronze);transition:width 400ms var(--ease-enter);
+  }
+  .nav-link:hover { color:var(--k-warm);letter-spacing:0.36em; }
+  .nav-link:hover::after { width:100%; }
+}
+
+@layer utilities {
+  .delay-300  { animation-delay:300ms; }
+  .delay-600  { animation-delay:600ms; }
+  .delay-800  { animation-delay:800ms; }
+  .delay-1100 { animation-delay:1100ms; }
+  .delay-1350 { animation-delay:1350ms; }
+  .delay-1550 { animation-delay:1550ms; }
+  .writing-vertical { writing-mode:vertical-rl; transform:rotate(180deg); }
+  .border-rule   { border-color:var(--k-rule); }
+  .border-rule-s { border-color:var(--k-rule-s); }
+}
+
+@keyframes scroll-pulse {
+  0%   { top:-100%; }
+  50%  { top:100%;  }
+  100% { top:100%;  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+  }
+  .name-word { transform:none; opacity:1; }
+  .scroll-line::after { display:none; }
+}
